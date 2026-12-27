@@ -59,6 +59,12 @@ namespace DrBlackRat.VRC.ModernUIs
         private AnimationCurve smoothingCurve;
         [SerializeField] 
         private float movementDuration = 0.5f;
+        [SerializeField]
+        [Tooltip("Curve used while the menu closes. Must not go above 1, or the menu turns inside out and shows up again.")]
+        private AnimationCurve closingCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+        [SerializeField]
+        [Tooltip("Time it takes the menu to close, in seconds.")]
+        private float closingDuration = 0.25f;
 
         [SerializeField]
         [Tooltip("If enabled, the menu will automatically adjust it's scale to match the player's eye height.")]
@@ -280,8 +286,8 @@ namespace DrBlackRat.VRC.ModernUIs
             _isOpen = false;
 
             _menuScaleTween.Kill();
-            _menuScaleTween = menuTransform.TweenScale(Vector3.zero, movementDuration, VRCTweenEase.None)
-                .SetEase(smoothingCurve)
+            _menuScaleTween = menuTransform.TweenScale(Vector3.zero, closingDuration, VRCTweenEase.None)
+                .SetEase(closingCurve)
                 .OnComplete(objectMover, nameof(objectMover.UnforceZone));
         }
         #endregion
